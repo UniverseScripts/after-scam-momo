@@ -1,0 +1,115 @@
+{
+  "note": "Synthetic case for the prototype. Every person, phone number, account, bank, link and message is invented. The OTP is never stored.",
+  "case_id": "DEMO-0001",
+  "case_started_minutes_ago": 25,
+  "victim": {
+    "victim_name": "Lê Thị Hạnh",
+    "victim_phone": "0903 ••• 552",
+    "victim_id": "079••••••123",
+    "own_account": "•••• 1907 · Ngân hàng Demo"
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "kind": "call_log",
+      "minutes_before_start": 130,
+      "text": "Cuộc gọi đến · 0912 ••• 418 · 14 phút",
+      "gloss_en": "Incoming call · 0912 ••• 418 · 14 minutes"
+    },
+    {
+      "id": "E2",
+      "kind": "chat",
+      "minutes_before_start": 120,
+      "text": "Cán bộ Trần Minh: Chị Hạnh, CCCD của chị liên quan đến một đường dây rửa tiền, chị cần xác minh ngay.\nCán bộ Trần Minh: Chị cài ứng dụng VNeID bản cập nhật tại vneid-capnhat.example và gửi ảnh hai mặt CCCD.\nChị Hạnh: [đã gửi 2 ảnh]\nCán bộ Trần Minh: Chị đọc giúp mã OTP vừa nhận để hệ thống đối chiếu.",
+      "gloss_en": "\"Officer Tran Minh\": your ID card is linked to a money-laundering ring and must be verified now.\n\"Officer Tran Minh\": install the updated VNeID app from vneid-capnhat.example and send photos of both sides of your ID card.\nMs Hanh: [sent 2 photos]\n\"Officer Tran Minh\": read me the OTP you just received so the system can match it."
+    },
+    {
+      "id": "E3",
+      "kind": "app_install",
+      "minutes_before_start": 110,
+      "text": "Đã cài đặt: VNeID Cập nhật · nguồn không xác định · quyền Trợ năng: BẬT",
+      "gloss_en": "Installed: VNeID Cập nhật · unknown source · Accessibility permission: ON"
+    },
+    {
+      "id": "E4",
+      "kind": "otp_sms",
+      "minutes_before_start": 100,
+      "text": "Ngân hàng Demo: Mã OTP của quý khách là ••••••. KHÔNG chia sẻ mã này cho bất kỳ ai.",
+      "gloss_en": "Ngân hàng Demo: your OTP is ••••••. Do NOT share this code with anyone."
+    },
+    {
+      "id": "E5",
+      "kind": "receipt",
+      "minutes_before_start": 95,
+      "text": "Chuyển tiền thành công · 18.500.000 đ · đến •••• 4821 · NGUYEN VAN H · Ngân hàng Mẫu",
+      "gloss_en": "Transfer successful · 18,500,000 VND · to •••• 4821 · NGUYEN VAN H · Ngân hàng Mẫu"
+    },
+    {
+      "id": "E6",
+      "kind": "receipt",
+      "minutes_before_start": 60,
+      "text": "Chuyển tiền thành công · 9.000.000 đ · đến •••• 4821 · NGUYEN VAN H · Nội dung: hoan tat xac minh",
+      "gloss_en": "Transfer successful · 9,000,000 VND · to •••• 4821 · NGUYEN VAN H · Note: \"complete verification\""
+    }
+  ],
+  "facts": [
+    {"key": "scam_type", "kind": "code", "value": "police_impersonation", "evidence_ids": ["E1", "E2"]},
+    {"key": "caller_number", "kind": "phone", "value": "0912 ••• 418", "evidence_ids": ["E1"]},
+    {"key": "call_time", "kind": "datetime", "value": "E1", "evidence_ids": ["E1"]},
+    {"key": "social_account", "kind": "text", "value": "Zalo · \"Cán bộ Trần Minh\"", "evidence_ids": ["E2"]},
+    {"key": "link", "kind": "text", "value": "vneid-capnhat.example", "evidence_ids": ["E2"]},
+    {"key": "chat_excerpt", "kind": "text", "value": "Cán bộ Trần Minh: Chị cài ứng dụng VNeID bản cập nhật tại vneid-capnhat.example và gửi ảnh hai mặt CCCD.", "evidence_ids": ["E2"]},
+    {"key": "app_name", "kind": "text", "value": "VNeID Cập nhật", "evidence_ids": ["E3"]},
+    {"key": "transfer_1_amount", "kind": "money", "value": 18500000, "evidence_ids": ["E5"]},
+    {"key": "transfer_1_time", "kind": "datetime", "value": "E5", "evidence_ids": ["E5"]},
+    {"key": "transfer_2_amount", "kind": "money", "value": 9000000, "evidence_ids": ["E6"]},
+    {"key": "transfer_2_time", "kind": "datetime", "value": "E6", "evidence_ids": ["E6"]},
+    {"key": "receiving_account", "kind": "account", "value": "•••• 4821 · Ngân hàng Mẫu", "evidence_ids": ["E5", "E6"]},
+    {"key": "receiving_name", "kind": "text", "value": "NGUYEN VAN H", "evidence_ids": ["E5", "E6"]}
+  ],
+  "exposures": [
+    {"code": "remote_app", "severity": "critical", "evidence_ids": ["E3"]},
+    {"code": "otp_shared", "severity": "critical", "evidence_ids": ["E2", "E4"]},
+    {"code": "id_photo_shared", "severity": "high", "evidence_ids": ["E2"]}
+  ],
+  "police_evidence_list": {
+    "source": "Cần Thơ police notice, 9 Oct 2026",
+    "categories": {
+      "transaction_records": ["E5", "E6"],
+      "receiving_account": ["E5", "E6"],
+      "phone_numbers": ["E1"],
+      "social_accounts": ["E2"],
+      "links": ["E2", "E3"],
+      "chat_content": ["E2"]
+    }
+  },
+  "insurer": {
+    "covered": false,
+    "reason": "purchase_scams_only",
+    "source": "MoMo, Bảo hiểm An toàn chuyển tiền, 9 Nov 2026",
+    "checked": "2026-11-25"
+  },
+  "messages": [
+    {
+      "id": "lawyer_day5",
+      "day": 5,
+      "sender": "Văn phòng Luật Bình An",
+      "text": "Chào chị Hạnh, em là luật sư Văn phòng Luật Bình An. Bên em hỗ trợ lấy lại 100% số tiền chị đã mất. Chị chuyển phí hồ sơ 2.000.000đ và gửi ảnh hai mặt CCCD để bên em làm thủ tục ngay hôm nay.",
+      "gloss_en": "Hello Ms Hanh, I'm a lawyer at Binh An Law Office. We help recover 100% of the money you lost. Send a 2,000,000 VND file fee and photos of both sides of your ID card so we can start today."
+    },
+    {
+      "id": "police_outside_app",
+      "day": 3,
+      "sender": "SMS · Công an phường",
+      "text": "Công an phường thông báo: để bổ sung hồ sơ, chị cài ứng dụng hỗ trợ điều tra theo đường link sau và cung cấp mã OTP để xác minh.",
+      "gloss_en": "Ward police notice: to complete your file, install the investigation-support app from this link and provide an OTP for verification."
+    },
+    {
+      "id": "bank_status",
+      "day": 2,
+      "sender": "Ngân hàng Demo",
+      "text": "Ngân hàng Demo: yêu cầu tra soát của quý khách đã được tiếp nhận. Vui lòng xem chi tiết trong ứng dụng.",
+      "gloss_en": "Ngân hàng Demo: your dispute request has been received. Please see the details in the app."
+    }
+  ]
+}

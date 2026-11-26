@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+/*
+  Tokens. One accent (stamp-ink violet); green for done, red only for urgent exposures and "not on your case",
+  amber hatching only for simulated output. Paper is cool, not cream.
+*/
+@theme {
+  --font-sans: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Be Vietnam Pro", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", ui-monospace, monospace;
+
+  --color-ink: #1b1e2e;
+  --color-ink-2: #4a5068;
+  --color-ink-3: #7a8098;
+  --color-paper: #f4f6fa;
+  --color-card: #ffffff;
+  --color-line: #dde1ea;
+  --color-stamp: #3d3bc9;
+  --color-stamp-2: #2c2a9e;
+  --color-stamp-soft: #ecebfd;
+  --color-safe: #17795e;
+  --color-safe-soft: #e3f3ec;
+  --color-alarm: #b8372a;
+  --color-alarm-soft: #fbe9e6;
+  --color-caution: #8a520a;
+  --color-caution-soft: #fdf1dc;
+}
+
+@layer base {
+  html,
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Stacked Vietnamese marks (ệ, Ữ) need room: never tighter than 1.3 on headings. */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-stamp);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+@layer components {
+  /* Signature: a sealed field. What a party may not see is shown as a labelled band, not a black bar. */
+  .seal-band {
+    background-color: var(--color-stamp-soft);
+    background-image: repeating-linear-gradient(
+      -45deg,
+      transparent 0 7px,
+      color-mix(in srgb, var(--color-stamp) 14%, transparent) 7px 9px
+    );
+    border: 1px dashed color-mix(in srgb, var(--color-stamp) 45%, transparent);
+  }
+  /* Simulated output: amber hatching, never mistaken for a real result. */
+  .sim-tag {
+    background-color: var(--color-caution-soft);
+    background-image: repeating-linear-gradient(
+      -45deg,
+      transparent 0 5px,
+      color-mix(in srgb, var(--color-caution) 16%, transparent) 5px 6px
+    );
+    color: var(--color-caution);
+    border: 1px solid color-mix(in srgb, var(--color-caution) 35%, transparent);
+  }
+  .card {
+    background: var(--color-card);
+    border: 1px solid var(--color-line);
+    border-radius: 14px;
+  }
+  .btn-primary {
+    background: var(--color-stamp);
+    color: #fff;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: background-color 150ms;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--color-stamp-2);
+  }
+  .btn-primary:disabled {
+    opacity: 0.45;
+  }
+  .btn-quiet {
+    border: 1px solid var(--color-line);
+    background: var(--color-card);
+    border-radius: 10px;
+    font-weight: 500;
+    transition: border-color 150ms;
+  }
+  .btn-quiet:hover:not(:disabled) {
+    border-color: var(--color-stamp);
+  }
+  .btn-quiet:disabled {
+    opacity: 0.5;
+  }
+  .eyebrow {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ink-3);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fade-in {
+    animation: fade-in 220ms ease-out both;
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
